@@ -9,11 +9,10 @@ const totalCPU: number = getcpus()
 //import os from 'node:os'
 //const totalCPU: number = os.availableParallelism()
 
-console.log(`total available CPUs: ${totalCPU}`)
-console.log('---------------------------------------')
-
 //cluster process native Rust module workers:
 if (cluster.isPrimary) {
+  console.log(`total available CPUs: ${totalCPU}`)
+  console.log('---------------------------------------')
   console.log(`Compute: primary process ${process.pid} is running...`)
   console.log('---------------------------------------')
 
